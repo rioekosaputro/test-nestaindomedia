@@ -47,9 +47,8 @@
 
     // escape html
     function e(value) {
-        const div = document.createElement('div');
-        div.textContent = value ?? '';
-        return div.innerHTML;
+        const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return String(value ?? '').replace(/[&<>"']/g, (char) => map[char]);
     }
 
     function showAlert(message, type = 'success') {
