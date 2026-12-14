@@ -116,10 +116,3 @@ php artisan test
 ```
 
 Test pakai SQLite in-memory, jadi tidak mengubah database MySQL.
-
-## Screenshot
-
-![List](docs/screenshots/list.png)
-![Validasi](docs/screenshots/create-validation.png)
-![Edit](docs/screenshots/edit.png)
-![Hapus](docs/screenshots/delete-modal.png)
