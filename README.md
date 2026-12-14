@@ -114,5 +114,3 @@ Collection Postman ada di `postman/Customer-API.postman_collection.json`.
 ```bash
 php artisan test
 ```
-
-Test pakai SQLite in-memory, jadi tidak mengubah database MySQL.
