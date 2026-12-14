@@ -71,6 +71,25 @@ class CustomerApiTest extends TestCase
             ->assertJsonValidationErrors('email');
     }
 
+    public function test_phone_number_must_be_numeric(): void
+    {
+        foreach (['sdsfsf', '0812abc5678', '0812'] as $phone) {
+            $this->postJson('/api/customers', [
+                'name' => 'Andi',
+                'email' => 'andi@example.com',
+                'phone_number' => $phone,
+            ])
+                ->assertUnprocessable()
+                ->assertJsonValidationErrors('phone_number');
+        }
+
+        $this->postJson('/api/customers', [
+            'name' => 'Andi',
+            'email' => 'andi@example.com',
+            'phone_number' => '+6281234567890',
+        ])->assertCreated();
+    }
+
     public function test_can_update_customer_keeping_own_email(): void
     {
         $customer = Customer::factory()->create();

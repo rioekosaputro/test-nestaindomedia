@@ -30,7 +30,7 @@ class UpdateCustomerRequest extends FormRequest
                 'max:255',
                 Rule::unique('customers', 'email')->ignore($this->route('customer')),
             ],
-            'phone_number' => ['required', 'string', 'max:20'],
+            'phone_number' => ['required', 'string', 'max:20', 'regex:/^\+?[0-9]{8,15}$/'],
             'address' => ['nullable', 'string'],
         ];
     }

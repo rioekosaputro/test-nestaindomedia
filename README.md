@@ -36,7 +36,7 @@ Buka http://127.0.0.1:8000. Seeder sudah mengisi 30 data customer.
 - Edit customer, form terisi otomatis
 - Hapus customer dengan modal konfirmasi
 
-Validasi: `name`, `email`, `phone_number` wajib diisi, `email` harus unik, `address` boleh kosong.
+Validasi: `name`, `email`, `phone_number` wajib diisi, `email` harus unik, `phone_number` hanya angka (8-15 digit, boleh diawali `+`), `address` boleh kosong.
 
 ## Struktur singkat
 

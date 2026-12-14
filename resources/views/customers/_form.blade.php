@@ -14,7 +14,7 @@
 
     <div class="mb-3">
         <label for="phone_number" class="form-label">No. HP <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" id="phone_number" name="phone_number" maxlength="20" autocomplete="off">
+        <input type="text" class="form-control" id="phone_number" name="phone_number" maxlength="20" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="off">
         <div class="invalid-feedback" data-error-for="phone_number"></div>
     </div>
 
