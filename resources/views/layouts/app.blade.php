@@ -24,11 +24,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Endpoint REST API (Bagian 1). Semua data halaman ini diambil lewat endpoint ini.
     const API_URL = '{{ url('/api/customers') }}';
     const WEB_URL = '{{ url('/customers') }}';
 
-    // Pembungkus fetch: selalu minta JSON, kembalikan { ok, status, body }.
+    // helper fetch ke api
     async function api(url, options = {}) {
         try {
             const res = await fetch(url, {
@@ -46,7 +45,7 @@
         }
     }
 
-    // Escape HTML untuk mencegah XSS saat merender data dari API.
+    // escape html
     function e(value) {
         const div = document.createElement('div');
         div.textContent = value ?? '';
@@ -61,7 +60,7 @@
             </div>`;
     }
 
-    // Pesan sukses setelah redirect, dibawa lewat query string ?status=created|updated.
+    // flash message dari ?status=
     (() => {
         const flash = {
             created: 'Customer berhasil ditambahkan',

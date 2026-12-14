@@ -17,12 +17,12 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        // Semua error di /api/* selalu dikembalikan sebagai JSON.
+        // error api selalu json
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson()
         );
 
-        // Pesan 404 yang ramah untuk API (misalnya customer tidak ditemukan).
+        // pesan 404 untuk api
         $exceptions->render(function (NotFoundHttpException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([

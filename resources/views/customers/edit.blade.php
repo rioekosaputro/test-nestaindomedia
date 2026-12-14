@@ -25,7 +25,7 @@
         form.querySelectorAll('input, textarea, button').forEach((el) => (el.disabled = disabled));
     }
 
-    // Isi form otomatis dengan data customer dari API.
+    // isi form dari api
     (async () => {
         setFormDisabled(true);
         const { ok, status, body } = await api(customerUrl);

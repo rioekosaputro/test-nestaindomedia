@@ -1,8 +1,4 @@
-{{--
-    Form bersama untuk tambah & edit customer.
-    Atribut novalidate sengaja dipakai agar pesan validasi yang tampil
-    berasal dari respons 422 REST API, bukan dari validasi browser.
---}}
+{{-- novalidate: validasi dari api (422) --}}
 <form id="customer-form" novalidate>
     <div class="mb-3">
         <label for="name" class="form-label">Nama <span class="text-danger">*</span></label>
@@ -43,7 +39,7 @@
 
     function getFormData() {
         const data = Object.fromEntries(new FormData(form));
-        // Alamat opsional: kirim null jika kosong.
+        // alamat kosong = null
         if (!data.address || !data.address.trim()) data.address = null;
         return data;
     }
@@ -53,7 +49,7 @@
         form.querySelectorAll('[data-error-for]').forEach((el) => (el.textContent = ''));
     }
 
-    // Tampilkan error validasi (respons 422 dari API) di bawah masing-masing input.
+    // tampilkan error validasi
     function showErrors(errors = {}) {
         Object.entries(errors).forEach(([field, messages]) => {
             form.elements[field]?.classList.add('is-invalid');

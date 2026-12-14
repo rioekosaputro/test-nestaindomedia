@@ -38,7 +38,7 @@
     </div>
 </div>
 
-{{-- Modal konfirmasi hapus --}}
+{{-- modal hapus --}}
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -87,7 +87,7 @@
 
         const { data, meta } = body;
 
-        // Halaman kosong (misalnya setelah menghapus data terakhir di halaman itu): mundur satu halaman.
+        // halaman kosong setelah hapus, mundur 1 halaman
         if (data.length === 0 && meta.current_page > 1) {
             return loadCustomers(Math.min(meta.current_page - 1, meta.last_page));
         }
@@ -131,7 +131,7 @@
             </li>`;
         const ellipsis = '<li class="page-item disabled"><span class="page-link">&hellip;</span></li>';
 
-        // Tampilkan halaman pertama, terakhir, dan 2 halaman di sekitar halaman aktif.
+        // halaman pertama, terakhir, dan +-2 dari halaman aktif
         let html = item(current - 1, '&laquo; Sebelumnya', { disabled: current === 1 });
         let previous = 0;
         for (let p = 1; p <= last; p++) {

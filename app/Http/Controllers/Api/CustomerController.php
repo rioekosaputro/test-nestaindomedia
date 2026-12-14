@@ -13,9 +13,6 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class CustomerController extends Controller
 {
-    /**
-     * Daftar customer dengan pagination.
-     */
     public function index(Request $request): AnonymousResourceCollection
     {
         $perPage = min(max((int) $request->query('per_page', 10), 1), 100);
@@ -25,9 +22,6 @@ class CustomerController extends Controller
         );
     }
 
-    /**
-     * Simpan customer baru.
-     */
     public function store(StoreCustomerRequest $request): JsonResponse
     {
         $customer = Customer::create($request->validated());
@@ -38,17 +32,11 @@ class CustomerController extends Controller
             ->setStatusCode(201);
     }
 
-    /**
-     * Detail satu customer.
-     */
     public function show(Customer $customer): CustomerResource
     {
         return new CustomerResource($customer);
     }
 
-    /**
-     * Perbarui data customer.
-     */
     public function update(UpdateCustomerRequest $request, Customer $customer): CustomerResource
     {
         $customer->update($request->validated());
@@ -57,9 +45,6 @@ class CustomerController extends Controller
             ->additional(['message' => 'Customer berhasil diperbarui']);
     }
 
-    /**
-     * Hapus customer.
-     */
     public function destroy(Customer $customer): JsonResponse
     {
         $customer->delete();
